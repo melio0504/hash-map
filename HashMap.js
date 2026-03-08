@@ -96,4 +96,16 @@ export default function HashMap(loadFactor = 0.75, capacity = 16) {
     buckets = Array.from({ length: capacity }, () => []);
     size = 0;
   }
+
+  function keys() {
+    const result = [];
+
+    for (let bucket of buckets) {
+      for (let pair of bucket) {
+        result.push(pair[0]);
+      }
+    }
+
+    return result;
+  }
 }
