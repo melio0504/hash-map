@@ -59,4 +59,15 @@ export default function HashMap(loadFactor = 0.75, capacity = 16) {
 
     return null;
   }
+
+  function has(key) {
+    const index = hash(key);
+    const bucket = buckets[index];
+
+    for (let pair of bucket) {
+      if (pair[0] === key) return true;
+    }
+
+    return false;
+  }
 }
