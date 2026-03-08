@@ -12,4 +12,24 @@ export default function HashMap(loadFactor = 0.75, capacity = 16) {
 
     return hashCode;
   }
+
+  function set(key, value) {
+    const index = hash(key);
+    const bucket = buckets[index];
+
+    for (let pair of bucket[index]) {
+      if (pair[0] === key) {
+        pair[1] = value;
+
+        return;
+      }
+    }
+
+    buckets.push([key, value]);
+    size++;
+
+    if (size / capacity >= loadFactor) {
+      resize();
+    }
+  }
 }
