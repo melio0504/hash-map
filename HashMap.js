@@ -32,4 +32,18 @@ export default function HashMap(loadFactor = 0.75, capacity = 16) {
       resize();
     }
   }
+
+  function resize() {
+    capacity *= 2;
+    const oldBuckets = buckets;
+
+    buckets = Array.from({ length: capacity  }, () => []);
+    size = 0;
+
+    for (let bucket of oldBuckets) {
+      for (let [key, value] of bucket) {
+        set(key, value);
+      }
+    }
+  }
 }
