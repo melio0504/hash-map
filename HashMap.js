@@ -17,7 +17,7 @@ export default function HashMap(loadFactor = 0.75, capacity = 16) {
     const index = hash(key);
     const bucket = buckets[index];
 
-    for (let pair of bucket[index]) {
+    for (let pair of bucket) {
       if (pair[0] === key) {
         pair[1] = value;
 
@@ -25,7 +25,7 @@ export default function HashMap(loadFactor = 0.75, capacity = 16) {
       }
     }
 
-    buckets.push([key, value]);
+    bucket.push([key, value]);
     size++;
 
     if (size / capacity >= loadFactor) {
@@ -113,7 +113,7 @@ export default function HashMap(loadFactor = 0.75, capacity = 16) {
     const result = [];
 
     for (let bucket of buckets) {
-      for (pair of bucket) {
+      for (let pair of bucket) {
         result.push(pair[1]);
       }
     }
