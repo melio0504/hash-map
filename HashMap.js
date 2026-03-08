@@ -120,4 +120,16 @@ export default function HashMap(loadFactor = 0.75, capacity = 16) {
 
     return result;
   }
+
+  function entries() {
+    const result = [];
+
+    for (let bucket of buckets) {
+      for (let pair of bucket) {
+        result.push(pair);
+      }
+    }
+
+    return result;
+  }
 }
