@@ -108,4 +108,16 @@ export default function HashMap(loadFactor = 0.75, capacity = 16) {
 
     return result;
   }
+
+  function values() {
+    const result = [];
+
+    for (let bucket of buckets) {
+      for (pair of bucket) {
+        result.push(pair[1]);
+      }
+    }
+
+    return result;
+  }
 }
