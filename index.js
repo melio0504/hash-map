@@ -1,4 +1,5 @@
-import HashMap from './HashMap.js';
+import HashMap from "./HashMap.js";
+import HashSet from "./HashSet.js";
 
 const map = HashMap();
 
@@ -34,3 +35,18 @@ console.log("Has dog:", map.has("dog"))
 map.clear()
 console.log("Length after clear:", map.length())
 console.log("Entries after clear:", map.entries())
+
+const set = HashSet()
+
+set.add("apple")
+set.add("banana")
+set.add("carrot")
+set.add("apple")
+
+console.log("Set keys:", set.keys())
+console.log("Set has banana:", set.has("banana"))
+console.log("Set remove banana:", set.remove("banana"))
+console.log("Set has banana:", set.has("banana"))
+
+set.clear()
+console.log("Set keys after clear:", set.keys())
