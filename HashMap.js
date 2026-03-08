@@ -91,4 +91,9 @@ export default function HashMap(loadFactor = 0.75, capacity = 16) {
   function length() {
     return size;
   }
+
+  function clear() {
+    buckets = Array.from({ length: capacity }, () => []);
+    size = 0;
+  }
 }
