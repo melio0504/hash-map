@@ -70,4 +70,21 @@ export default function HashMap(loadFactor = 0.75, capacity = 16) {
 
     return false;
   }
+
+  function remove(key) {
+    const index = hash(key);
+    const bucket = buckets[index];
+
+    for (let i = 0; i < bucket.length; i++) {
+      if (bucket[i][0] === key) {
+        bucket.splice(i, 1);
+
+        size--;
+
+        return true;
+      }
+    }
+
+    return false;
+  }
 }
